@@ -1,0 +1,245 @@
+/*
+ * Scope: html.cu-unclutter-enabled.cu-unclutter-clean-task
+ * Regras para simplificar a tela/modal de tarefa.
+ */
+
+/* Oculta botões e blocos extras na barra lateral flutuante da tarefa */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-right-sidebar
+  > cu-task-view-floating-sidebar
+  > :is(
+    cu-task-view-relationships-button:nth-of-type(2),
+    cu-task-view-relationships-button:nth-of-type(3),
+    cu-task-view-relationships-button:nth-of-type(4),
+    cu-task-view-relationships-button:nth-of-type(5),
+    cu-task-view-relationships-button:nth-of-type(6),
+    cu-task-view-integrations-panel-toggle,
+    div
+  ) {
+  display: none !important;
+}
+
+/* Oculta o cabeçalho superior, toggle de subtasks, bloco extra da hero section, ícone do título e ações da descrição */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  :is(
+    cu-task-view cu-task-view-header,
+    cu-task-view-task-content > cu-task-view-subtasks-sidebar-toggle,
+    cu-task-view-task-content cu-task-hero-section > div:nth-of-type(2),
+    cu-task-title .cu-task-title__icons,
+    cu-task-view-content-description cu-task-editor cu-description-actions
+  ) {
+  display: none !important;
+}
+
+.cu-unclutter-breadcrumb-proxy {
+  display: none !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  .cu-unclutter-breadcrumb-proxy {
+  display: inline-flex !important;
+  align-items: center !important;
+  max-width: 240px !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  color: var(--cu-content-secondary, inherit) !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  .cu-unclutter-breadcrumb-proxy:hover {
+  background: rgba(128, 128, 128, 0.14) !important;
+  color: var(--cu-content-default, inherit) !important;
+}
+
+/* Remove espaço reservado para o ícone oculto do título (gap, padding, margin e text-indent) */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-title
+  :is(
+    .cu-task-title,
+    .cu-task-title__text-wrapper,
+    .cu-task-title__overlay,
+    .cu-task-title__title
+  ) {
+  gap: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  text-indent: 0 !important;
+}
+
+/* Faz o botão "Expandir" da descrição ocupar 100% da largura */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-content-description
+  cu-task-editor-appearance-footer
+  :is(
+    div:has(> [data-test="task-editor__show-more"]),
+    [data-test="task-editor__show-more"]
+  ) {
+  width: 100% !important;
+  flex: 1 1 100% !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-content-description
+  cu-task-editor-appearance-footer
+  .cu-task-editor__footer-divider {
+  display: none !important;
+}
+
+/* Aumenta o padding-top do footer de aparência do editor da descrição */
+html.cu-unclutter-enabled.cu-unclutter-compact
+  cu-task-view-task-content-description-expanded-collapsed
+  cu-task-view-content-description
+  cu-task-editor
+  > div:nth-of-type(1)
+  > cu-task-editor-appearance-footer
+  > div {
+  padding-top: 16px !important;
+}
+
+/* Remove margin e largura máxima do bloco principal do conteúdo da tarefa */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content {
+  min-width: 0 !important;
+  overflow-x: clip !important;
+  z-index: 1 !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-body
+  cu-task-view-right-sidebar {
+  z-index: 10 !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content,
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content
+  > [data-test="task-view-task-content__scrollable"] {
+  max-width: none !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content
+  .cu-task-view-task-content__body {
+  margin: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* Oculta controles extras da barra de atividades e comentários */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-right-sidebar
+  :is(
+    cu-task-activity-tabs-header cu-task-activity-visibility-switch,
+    cu-task-activity-tabs-header cu-users-watchers-dropdown,
+    cu-comment-bar-overrides
+      > div
+      > div:nth-of-type(2)
+      > div
+      > div
+      > div
+      > div
+      > div:nth-of-type(2)
+      > div
+      > div
+      > div:nth-of-type(2)
+  ) {
+  display: none !important;
+}
+
+/* Deixa padding-top igual ao padding-bottom na barra de ações da hero section */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-hero-section
+  > .cu-task-hero-section__actions {
+  order: 1 !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-compact
+  cu-task-hero-section
+  > .cu-task-hero-section__actions {
+  padding-block: 12px !important;
+}
+
+/* Reordena cu-task-view-parent-task-link para ficar logo após cu-task-title */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-hero-section {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-hero-section
+  > cu-task-title {
+  order: 2 !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-hero-section
+  > cu-task-view-parent-task-link {
+  order: 3 !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-hero-section
+  > :not(.cu-task-hero-section__actions):not(cu-task-title):not(cu-task-view-parent-task-link) {
+  order: 4 !important;
+}
+
+/* Reduz a fonte dos rótulos e valores dos campos principais da tarefa */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  .cu-task-fields-container
+  :is(
+    .cu-task-label-icon__v4-label,
+    .cu-status-button-badge__label,
+    .cu-assignees-avatars-and-name__name,
+    cu-datetime button,
+    cu-datetime button span,
+    .cu-priorities-view__item-label,
+    .cu-task-hero-section__row-data,
+    .empty-label,
+    .cu-time-tracker-timer-v3__duration-display
+  ) {
+  font-size: 11px !important;
+}
+
+/* Expande o título fixo (sticky title) para 100% da largura e aplica sombra preta mais firme */
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content
+  :is(
+    .cu-task-view-task-content__sticky-title-wrapper,
+    cu-task-view-sticky-title
+  ) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  filter: none !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content
+  cu-task-view-sticky-title {
+  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content
+  :is(
+    .cu-task-view-task-content__sticky-title-wrapper,
+    cu-task-view-sticky-title > div
+  ),
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content
+  cu-task-view-sticky-title::before,
+html.cu-unclutter-enabled.cu-unclutter-clean-task
+  cu-task-view-task-content
+  cu-task-view-sticky-title::after {
+  box-shadow: none !important;
+  filter: none !important;
+  background-image: none !important;
+}

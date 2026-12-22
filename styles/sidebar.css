@@ -1,0 +1,13 @@
+/*
+ * Scope: html.cu-unclutter-enabled.cu-unclutter-clean-sidebar
+ * Regras para limpar a barra lateral.
+ */
+
+/* Oculta o item de IA e a barra inferior da barra lateral principal */
+html.cu-unclutter-enabled.cu-unclutter-clean-sidebar
+  cu-app-shell
+  cu-manager
+  cu-simple-bar
+  [data-test="simple-bar__bottom"] {
+  display: none !important;
+}

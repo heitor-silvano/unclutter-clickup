@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unclutter ClickUp</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div id="mainView">
+        <header class="header">
+          <div>
+            <h1>Unclutter ClickUp</h1>
+          </div>
+          <div class="header-actions">
+            <label id="langPicker" class="lang-picker" title="Idioma">
+              <svg
+                class="lang-icon"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 8 6 6" />
+                <path d="m4 14 6-6 2-3" />
+                <path d="M2 5h12" />
+                <path d="M7 2h1" />
+                <path d="m22 22-5-10-5 10" />
+                <path d="M14 18h6" />
+              </svg>
+              <span id="langCode" class="lang-code">PT</span>
+              <select id="langSelect" class="lang-select" aria-label="Idioma">
+                <option value="pt">Português</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <label id="masterSwitchLabel" class="switch" title="Ligar/Desligar limpeza">
+              <input type="checkbox" id="masterToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </header>
+
+        <div class="list">
+          <div id="shortcutRow" class="feature-row">
+            <div class="feature-info">
+              <span id="shortcutTitle" class="feature-title">Atalho rápido</span>
+              <div class="shortcut-controls">
+                <kbd id="shortcutKey">Alt+Shift+Z</kbd>
+                <input
+                  id="shortcutInput"
+                  class="shortcut-input hidden"
+                  type="text"
+                  readonly
+                />
+                <button
+                  id="editShortcutBtn"
+                  class="icon-btn"
+                  type="button"
+                  title="Alterar atalho"
+                  aria-label="Alterar atalho"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="12"
+                    height="12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </button>
+              </div>
+              <span id="shortcutError" class="shortcut-error hidden"></span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="shortcutToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <section id="featuresList" class="features"></section>
+
+          <div class="list-separator" role="separator"></div>
+
+          <button id="openSettingsBtn" class="nav-row-btn" type="button">
+            <span class="nav-row-left">
+              <svg
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+              </svg>
+              <span id="settingsBtnLabel">Configurações</span>
+            </span>
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="settingsView" class="hidden">
+        <header class="header settings-header">
+          <button
+            id="backBtn"
+            class="icon-btn back-btn"
+            type="button"
+            title="Voltar"
+            aria-label="Voltar"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </button>
+          <h1 id="settingsTitle" class="settings-title">Configurações</h1>
+        </header>
+
+        <div class="settings-body">
+          <section class="settings-section">
+            <h2 id="profilesSectionTitle" class="section-title">Perfis</h2>
+
+            <div class="profile-bar">
+              <select
+                id="profileSelect"
+                class="profile-select"
+                aria-label="Perfil"
+              ></select>
+              <button
+                id="newProfileBtn"
+                class="icon-btn"
+                type="button"
+                title="Novo perfil"
+                aria-label="Novo perfil"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </button>
+              <button
+                id="deleteProfileBtn"
+                class="icon-btn danger-btn"
+                type="button"
+                title="Excluir perfil"
+                aria-label="Excluir perfil"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="13"
+                  height="13"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4h8v2" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="yaml-editor-group">
+              <label id="yamlEditorLabel" class="field-label" for="yamlEditor">
+                YAML
+              </label>
+              <textarea
+                id="yamlEditor"
+                class="yaml-editor"
+                spellcheck="false"
+              ></textarea>
+              <div class="yaml-footer-row">
+                <div id="yamlStatus" class="yaml-status hidden"></div>
+                <button id="copyYamlBtn" class="small-btn copy-yaml-btn" type="button">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="12"
+                    height="12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span id="copyYamlLabel">Copiar</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <div class="list-separator" role="separator"></div>
+
+          <section class="settings-section">
+            <h2 id="aboutSectionTitle" class="section-title">Sobre</h2>
+
+            <div id="aboutPanel" class="about-panel">
+              <div class="about-title-row">
+                <strong>Unclutter ClickUp</strong>
+                <span id="aboutVersion" class="about-version"></span>
+              </div>
+              <a
+                id="aboutRepoLink"
+                class="about-link"
+                href="https://github.com/heitor-silvano/unclutter-clickup"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                https://github.com/heitor-silvano/unclutter-clickup
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script src="../src/config.js"></script>
+    <script src="../src/yaml.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

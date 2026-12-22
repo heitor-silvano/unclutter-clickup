@@ -1,0 +1,52 @@
+/*
+ * Scope: html.cu-unclutter-enabled.cu-unclutter-hide-ai
+ * Regras para ocultar botões e prompts de AI/Brain.
+ */
+
+/* Oculta elementos de IA na Command Bar (busca global): "Pergunte à IA", "Agentes" e dica "Shift+Enter envia sua pergunta à IA" */
+html.cu-unclutter-enabled.cu-unclutter-hide-ai
+  [data-test="command-bar__body"]
+  :is(
+    [data-chmln="search-with-ai"],
+    [data-test="command-bar__filter-assetType:agent"],
+    span:has(> span > kbd + kbd)
+  ),
+html.cu-unclutter-enabled.cu-unclutter-hide-ai
+  cu-global-actions-bar
+  :is(
+    [data-test="search-modal-toggle__ai-button-search-bar"],
+    cu-search-modal-toggle .ai-button-spacer,
+    cu-search-modal-toggle .search-ai-fade
+  ),
+html.cu-unclutter-enabled.cu-unclutter-hide-ai
+  cu-app-shell
+  cu-manager
+  cu-simple-bar
+  [data-test="simple-bar__body-pinned-hubs"]
+  > [data-sidebar-item-id="ai"],
+html.cu-unclutter-enabled.cu-unclutter-hide-ai
+  :is(
+    [data-test^="ai-"],
+    [data-test*="-ai-"],
+    [data-test$="-ai"],
+    [data-test*="__ai-"],
+    [data-test*="ai-suggest"],
+    [data-test*="suggest-subtasks"]
+  ),
+html.cu-unclutter-enabled.cu-unclutter-hide-ai
+  cu-task-view-right-sidebar
+  cu-comment-bar-overrides
+  > div
+  > div:nth-of-type(2)
+  > div
+  > div
+  > div
+  > div
+  > div:nth-of-type(2)
+  > div
+  > div
+  > div:nth-of-type(1)
+  > div
+  > button:nth-of-type(1) {
+  display: none !important;
+}

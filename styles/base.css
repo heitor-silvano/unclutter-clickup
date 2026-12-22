@@ -1,0 +1,25 @@
+/* Base rules for JS-tagged fallback elements (never removed from DOM). */
+html.cu-unclutter-enabled.cu-unclutter-hide-ai [data-cu-unclutter-hidden="hideAi"],
+html.cu-unclutter-enabled.cu-unclutter-clean-sidebar [data-cu-unclutter-hidden="cleanSidebar"],
+html.cu-unclutter-enabled.cu-unclutter-clean-topbar [data-cu-unclutter-hidden="cleanTopbar"],
+html.cu-unclutter-enabled.cu-unclutter-clean-task [data-cu-unclutter-hidden="cleanTaskView"],
+html.cu-unclutter-enabled.cu-unclutter-clean-views [data-cu-unclutter-hidden="cleanViews"],
+html.cu-unclutter-enabled.cu-unclutter-compact [data-cu-unclutter-hidden="compactLayout"] {
+  display: none !important;
+}
+
+html.cu-unclutter-enabled,
+html.cu-unclutter-enabled *,
+html.cu-unclutter-enabled *::before,
+html.cu-unclutter-enabled *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-timeline: none !important;
+  view-timeline: none !important;
+  scroll-timeline: none !important;
+  backdrop-filter: none !important;
+  will-change: auto !important;
+}

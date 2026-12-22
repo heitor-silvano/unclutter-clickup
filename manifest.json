@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Unclutter ClickUp",
+  "version": "0.1.0",
+  "description": "Remove visual clutter and unused UI elements from ClickUp safely via CSS.",
+  "permissions": ["storage", "theme"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "unclutter-clickup@local",
+      "strict_min_version": "121.0"
+    }
+  },
+  "background": {
+    "scripts": ["src/config.js", "src/background.js"]
+  },
+  "action": {
+    "default_title": "Unclutter ClickUp",
+    "default_popup": "popup/popup.html"
+  },
+  "commands": {
+    "toggle-unclutter": {
+      "suggested_key": {
+        "default": "Alt+Shift+Z",
+        "mac": "Alt+Shift+Z"
+      },
+      "description": "Alternar modo limpo (Pânico / Peek)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.clickup.com/*"],
+      "run_at": "document_start",
+      "css": [
+        "styles/base.css",
+        "styles/ai.css",
+        "styles/sidebar.css",
+        "styles/topbar.css",
+        "styles/task-view.css",
+        "styles/views.css"
+      ],
+      "js": ["src/config.js", "src/content.js"]
+    }
+  ]
+}
